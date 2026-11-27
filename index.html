@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루쉼 숙소 모음</title>
+<meta name="description" content="오늘 하루, 쉼이 필요한 당신에게">
+<meta property="og:title" content="하루쉼 숙소 모음"><meta property="og:description" content="오늘 하루, 쉼이 필요한 당신에게"><meta property="og:type" content="website"><meta property="og:url" content="https://venonlab1004-jpg.github.io/harushim/"><meta property="og:image" content="https://venonlab1004-jpg.github.io/harushim/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+:root{ --paper:#f6f1e7; --card:#fffdf8; --ink:#1f1c18; --sub:#6f675c; --line:#e4dccd; --gold:#b8893e; --gold2:#e3b862; --ember:#d9663a; }
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){ outline:none; }
+html,body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Noto Sans KR',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+.wrap{ max-width:460px; margin:0 auto; padding:28px 16px 140px; }
+/* PC처럼 넓은 화면: 가운데 폰 폭 기둥을 둥근 틀과 그림자로 구분한다(머닝과 같은 방식). 폰에서는 그대로 꽉 찬다 */
+@media (min-width:600px){
+  html,body{ background:#e9e1d1; }
+  .wrap{ max-width:480px; margin:28px auto 120px; padding:30px 22px 56px; background:var(--paper); border-radius:32px; box-shadow:0 0 60px rgba(31,28,24,.16); min-height:calc(100vh - 56px); }
+}
+.head{ text-align:center; padding:8px 0 18px; }
+.topbar{ display:flex; justify-content:space-between; align-items:center; margin:-12px 0 0; }
+.topbar .r{ display:flex; gap:8px; }
+.ib{ width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.ib svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.ib:active{ transform:scale(.94); }
+.gosi span{ display:block; }
+.toast{ position:fixed; left:50%; bottom:86px; transform:translateX(-50%); z-index:60; padding:10px 16px; border-radius:999px; background:rgba(31,28,24,.92); color:#fff; font-size:13px; opacity:0; pointer-events:none; transition:opacity .25s; }
+.toast.on{ opacity:1; }
+.totop{ position:fixed; right:16px; bottom:72px; z-index:40; box-shadow:0 6px 18px rgba(31,28,24,.18); opacity:0; pointer-events:none; transition:opacity .25s; }
+.totop.on{ opacity:1; pointer-events:auto; }
+.logo{ width:92px; height:92px; border-radius:50%; display:block; margin:0 auto 14px; box-shadow:0 6px 22px rgba(31,28,24,.18); }
+.name{ font-family:'Noto Serif KR',serif; font-size:26px; font-weight:700; letter-spacing:.04em; }
+.intro{ margin-top:6px; color:var(--sub); font-size:14px; }
+.insta{ display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; font-size:13px; background:var(--card); }
+.gosi{ margin:14px 2px 16px; font-size:11.5px; line-height:1.55; color:var(--sub); text-align:center; }
+.search{ width:100%; padding:13px 16px; border:1px solid var(--line); border-radius:14px; background:var(--card); font:inherit; font-size:15px; color:var(--ink); outline:none; }
+.search:focus{ border-color:var(--gold); }
+.tags{ display:flex; gap:8px; overflow-x:auto; padding:12px 0 6px; scrollbar-width:none; }
+.tags::-webkit-scrollbar{ display:none; }
+.tag{ flex:none; padding:7px 13px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:13px; color:var(--sub); cursor:pointer; user-select:none; }
+.tag.on{ background:var(--ink); border-color:var(--ink); color:#fff; }
+/* 태그 줄: 오른쪽이 흐려지며 펼침 단추가 있어 '더 있다'는 걸 알 수 있다. 누르면 전부 펼쳐진다 */
+.tagwrap{ position:relative; }
+.tagwrap .tags{ padding-right:54px; }
+.tagmore{ position:absolute; right:0; top:12px; height:34px; width:62px; display:flex; align-items:center; justify-content:flex-end; background:linear-gradient(90deg, rgba(246,241,231,0), var(--paper) 46%); border:0; padding:0; cursor:pointer; }
+.tagmore span{ width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:13px; transition:transform .2s; }
+.tagwrap.open .tags{ flex-wrap:wrap; overflow:visible; padding-right:0; }
+.tagwrap.open .tagmore{ position:static; width:auto; background:none; margin:2px 0 0 auto; }
+.tagwrap.open .tagmore span{ transform:rotate(180deg); }
+.more{ display:block; width:100%; margin-top:12px; padding:13px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.sec{ margin:20px 4px 10px; font-family:'Noto Serif KR',serif; font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.sec::after{ content:''; flex:1; height:1px; background:var(--line); }
+.list{ display:flex; flex-direction:column; gap:12px; }
+.card{ position:relative; isolation:isolate; display:flex; align-items:center; gap:14px; padding:10px 14px 10px 10px; border-radius:18px; background:var(--card); border:1px solid var(--line); transition:transform .15s ease; }
+.card:active{ transform:scale(.985); }
+.card img{ width:72px; height:72px; border-radius:13px; object-fit:cover; flex:none; background:#ddd; }
+.card .body{ flex:1; min-width:0; }
+.card .no{ font-size:11.5px; color:var(--gold); font-weight:700; letter-spacing:.06em; }
+.card .title{ margin-top:2px; font-size:15.5px; font-weight:600; line-height:1.38; word-break:keep-all; }
+.card .mini{ margin-top:5px; display:flex; gap:5px; flex-wrap:wrap; }
+.card .mini span{ font-size:11px; color:var(--sub); }
+.card .mini span::before{ content:'#'; opacity:.6; }
+.card .go{ flex:none; color:var(--sub); font-size:18px; }
+.badge{ display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:700; letter-spacing:.02em; vertical-align:2px; background:var(--ember); color:#fff; }
+.badge.b-NEW{ background:var(--ink); } .badge.b-인기{ background:var(--gold); } .badge.b-예약마감{ background:#8d857a; margin-left:0; }
+.no:empty{ display:none; }
+.card.sold{ opacity:.62; } .card.sold img{ filter:grayscale(.85); }
+.count{ margin-top:6px; font-size:12px; color:var(--ember); font-weight:600; font-variant-numeric:tabular-nums; }
+
+/* 강조 1: 오라 테두리 (둘레를 도는 빛) */
+.fx-aura{ border-color:transparent; }
+.fx-aura::before{ content:''; position:absolute; inset:-2px; border-radius:20px; z-index:-2; background:conic-gradient(from var(--ang), var(--gold2), var(--ember), #fff3d6, var(--gold), var(--gold2)); animation:spin 5s linear infinite; }
+.fx-aura::after{ content:''; position:absolute; inset:0; border-radius:18px; z-index:-1; background:var(--card); box-shadow:0 0 26px 2px rgba(227,184,98,.55); }
+@keyframes spin{ to{ --ang:360deg; } }
+/* 강조 2: 빛줄기 훑기 */
+.fx-shine{ overflow:hidden; }
+.fx-shine .sweep{ position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(105deg, transparent 38%, rgba(255,240,205,.85) 50%, transparent 62%); background-size:260% 100%; background-position:130% 0; animation:sweep 5.5s ease-in-out infinite; }
+@keyframes sweep{ 0%,62%{ background-position:130% 0; } 100%{ background-position:-40% 0; } }
+/* 강조 3: 맥박 */
+.fx-pulse{ animation:pulse 2.6s ease-in-out infinite; border-color:var(--gold2); }
+@keyframes pulse{ 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(184,137,62,0); } 50%{ transform:scale(1.018); box-shadow:0 8px 26px -6px rgba(184,137,62,.45); } }
+/* 강조 4: 크게 보기 */
+.fx-big{ flex-direction:column; align-items:stretch; padding:0 0 14px; overflow:hidden; }
+.fx-big img{ width:100%; height:auto; aspect-ratio:16/10; border-radius:0; }
+.fx-big .body{ padding:12px 16px 0; }
+.fx-big .title{ font-family:'Noto Serif KR',serif; font-size:19px; }
+.fx-big .go{ display:none; }
+/* 번호로 들어왔을 때 */
+.hero{ margin:6px 0 4px; padding:12px 14px; border-radius:14px; background:var(--ink); color:#fff; font-size:14px; display:flex; align-items:center; gap:8px; }
+.hero b{ color:var(--gold2); }
+.cta{ display:block; margin:12px 16px 0; padding:13px; border-radius:13px; background:linear-gradient(90deg, var(--gold), var(--ember)); color:#fff; text-align:center; font-weight:700; font-size:15px; animation:breathe 3.6s ease-in-out infinite; }
+/* 단추 숨쉬기: 천천히 밝아졌다 가라앉는다(크기는 안 바뀐다) */
+@keyframes breathe{ 0%,100%{ filter:brightness(.97); box-shadow:0 0 0 0 rgba(217,102,58,0); } 50%{ filter:brightness(1.14); box-shadow:0 0 0 5px rgba(217,102,58,.14), 0 10px 24px -8px rgba(217,102,58,.6); } }
+/* 강조 5: 도는 빛(혜성). 가는 빛 한 줄기가 테두리를 따라 계속 돌고, 꼬리는 흐려지며 색은 프리즘처럼 바뀐다 */
+.cometbox{ position:relative; }
+.comet{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:2; }
+.comet rect{ fill:none; stroke:currentColor; stroke-width:1.6px; stroke-dasharray:1px 99px; stroke-dashoffset:var(--o); animation:comet var(--lap,6.5s) linear infinite, prism 8s linear infinite; animation-delay:0s, calc(var(--i) * -60ms); }
+.comet .glow{ filter:blur(3px); }
+.comet .glow rect{ stroke-width:5px; }
+@keyframes comet{ to{ stroke-dashoffset:calc(var(--o) - 100px); } }
+@keyframes prism{ 0%,100%{ color:#ff3d7f; } 16%{ color:#ff8a1f; } 32%{ color:#e8c21a; } 48%{ color:#1fc98a; } 64%{ color:#18b4e6; } 82%{ color:#8a5cff; } }
+.hide{ display:none !important; }
+.foot{ margin-top:34px; text-align:center; font-size:11.5px; color:var(--sub); }
+@media (prefers-reduced-motion: reduce){ .fx-aura::before,.fx-shine .sweep,.fx-pulse,.cta,.comet rect,.fx-seq{ animation:none !important; } }
+/* 시안 조종판(발행판에는 없다) */
+.mock{ position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(31,28,24,.96); color:#fff; padding:10px 12px 12px; font-size:12.5px; }
+.mock .row{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; max-width:460px; margin:0 auto 6px; }
+.mock b{ font-weight:600; color:var(--gold2); margin-right:2px; }
+.mock button{ font:inherit; font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid #5a5247; background:transparent; color:#fff; cursor:pointer; }
+.mock button.on{ background:var(--gold2); border-color:var(--gold2); color:#1f1c18; font-weight:700; }
+</style></head>
+<body><div class="wrap">
+  <div class="topbar">
+    <button id="copy" class="ib" title="주소 복사" aria-label="주소 복사"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+    <div class="r"><a id="spon" class="ib" title="협찬·광고 제안" aria-label="협찬·광고 제안" href="https://ig.me/m/harushim.stay" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></a><button id="share" class="ib" title="공유" aria-label="공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button></div>
+  </div>
+  <div class="head">
+    <img class="logo" src="img/logo.png" alt="하루쉼">
+    <div class="name">하루쉼</div>
+    <div class="intro">오늘 하루, 쉼이 필요한 당신에게</div>
+    <a class="insta" href="https://www.instagram.com/harushim.stay" target="_blank" rel="noopener">인스타그램에서 보기 ›</a>
+  </div>
+  <input id="q" class="search" type="search" placeholder="번호나 낱말로 찾기 (예: 6, 온천)">
+  <div id="tagwrap" class="tagwrap"><div id="tags" class="tags"></div><button id="tagmore" class="tagmore" title="태그 모두 보기" aria-label="태그 모두 보기"><span>▾</span></button></div>
+  <p class="gosi"><span>이 페이지의 링크는 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로,</span><span>이에 따른 일정액의 수수료를 제공받습니다.</span></p>
+  <div id="items"></div>
+  <div class="foot">© 하루쉼</div>
+</div>
+<button id="totop" class="ib totop" title="맨 위로" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div id="toast" class="toast"></div>
+
+<script>
+const DATA = {"items": [{"id": 8, "no": 8, "title": "눈 맞으며 몸 담그는 숲속 노천탕 숙소", "url": "https://link.coupang.com/a/iZyFFm106S", "tags": ["노천탕", "숲", "프라이빗"], "fx": ["딱지:특가"], "end": "2026-11-30T23:59:00+09:00", "src": "쿠팡", "score": 0, "sold": 0, "img": "img/8.jpg", "big": "img/8_big.jpg"}, {"id": 7, "no": 7, "title": "창밖이 강인 스파 숙소 1박 9만원대", "url": "https://link.coupang.com/a/iZoJTOKsfc", "tags": ["스파", "리버뷰", "9만원대"], "fx": [], "end": null, "src": "쿠팡", "score": 0, "sold": 0, "img": "img/7.jpg", "big": "img/7_big.jpg"}, {"id": 6, "no": 6, "title": "창밖이 바다인 스파 숙소 1박 5만원대", "url": "https://link.coupang.com/a/iXnnGK6mo8", "tags": ["스파", "오션뷰", "5만원대"], "fx": [], "end": null, "src": "쿠팡", "score": 0, "sold": 0, "img": "img/6.jpg", "big": "img/6_big.jpg"}, {"id": 5, "no": 5, "title": "일본 료칸 스타일 신규 오픈한 국내 호텔", "url": "https://link.coupang.com/a/iV853DVz9E", "tags": ["료칸", "온천", "신규"], "fx": ["딱지:NEW"], "end": null, "src": "쿠팡", "score": 0, "sold": 0, "img": "img/5.jpg", "big": "img/5_big.jpg"}, {"id": 4, "no": 4, "title": "한옥 감성 호텔 조식 포함 9만원대", "url": "https://link.coupang.com/a/iV0QfCSM6C", "tags": ["한옥", "조식", "9만원대"], "fx": [], "end": null, "src": "쿠팡", "score": 0, "sold": 0, "img": "img/4.jpg", "big": "img/4_big.jpg"}, {"id": 3, "no": 3, "title": "크리스마스 마을이 통째로 들어온 숙소", "url": "https://link.coupang.com/a/iUEdebcm8i", "tags": ["크리스마스", "수영장", "가족"], "fx": ["크게", "딱지:인기"], "end": null, "src": "쿠팡", "score": 0, "sold": 0, "img": "img/3.jpg", "big": "img/3_big.jpg"}, {"id": 2, "no": 2, "title": "겨울마다 예약 터지는 숯가마 찜질 숙소", "url": "https://link.coupang.com/a/iSJbpxDOmq", "tags": ["찜질", "온천", "겨울"], "fx": [], "end": null, "src": "쿠팡", "score": 0, "sold": 0, "img": "img/2.jpg", "big": "img/2_big.jpg"}, {"id": 1, "no": 1, "title": "숲이 통째로 하얀 온천 리조트", "url": "https://link.coupang.com/a/iPQkatJibk", "tags": ["온천", "숲", "노천탕", "리조트"], "fx": [], "end": null, "src": "쿠팡", "score": 0, "sold": 0, "img": "img/1.jpg", "big": "img/1_big.jpg"}], "tagOrder": []};
+const $ = (s, r=document) => r.querySelector(s);
+let state = { n: null, tag: null, q: '', fx: {}, lap: 6.5 };
+const FOLD = 10;   // '더 많은 숙소'에서 처음 보이는 곳 수
+const SEQ_SLOT = 2.2, SEQ_REST = 1.2;   // 차례 맥박: 한 장에 2.2초, 한 바퀴 뒤 1.2초 쉼
+DATA.items.forEach(it => state.fx[it.id] = new Set(it.fx));
+const noText = it => it.no ? 'No.' + String(it.no).padStart(2,'0') : '';
+const byOrder = (a,b) => (a.sold - b.sold) || (b.score - a.score) || ((b.no||0) - (a.no||0));   // 점수 높은 것이 위. 점수가 같으면 번호 큰(최근) 것이 위
+const params = new URLSearchParams(location.search);
+if (params.get('n')) state.n = parseInt(params.get('n'), 10);
+
+function badgeOf(set){ for (const f of set) if (f.startsWith('딱지:')) return f.slice(3); return null; }
+function left(end){ const ms = new Date(end) - new Date(); if (ms <= 0) return null; const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4), s = Math.floor(ms%6e4/1e3); const p = x => String(x).padStart(2,'0'); return (d? d+'일 ':'') + p(h)+':'+p(m)+':'+p(s); }
+function cometSvg(){
+  // 짧은 토막 여러 개를 머리부터 꼬리까지 이어 붙인다. 뒤로 갈수록 흐려지고 색이 조금씩 늦게 바뀐다.
+  const N = 38, d = 0.9; let r = '';
+  for (let i = 0; i < N; i++) r += `<rect width="100%" height="100%" rx="18" pathLength="100" style="--o:${((i+1)*d).toFixed(2)}px;--i:${i};opacity:${Math.pow(1 - i/N, 1.7).toFixed(3)}"/>`;
+  return `<svg class="comet" aria-hidden="true"><g class="glow">${r}</g><g>${r}</g></svg>`;
+}
+function card(it, hero, seq, size){
+  const fx = new Set(state.fx[it.id]); if (hero) fx.add('크게');
+  if (size === 'big') fx.add('크게'); if (size === 'small' || seq !== undefined) fx.delete('크게');   // DM 화면에서는 자리마다 크기가 정해진다
+  if (it.end && !left(it.end)) fx.delete('딱지:특가');   // 마감 시각이 지나면 특가 딱지는 저절로 떨어진다
+  if (it.sold){ for (const f of [...fx]) if (f !== '크게') fx.delete(f); fx.add('딱지:예약 마감'); }
+  if (seq !== undefined || it.sold){ fx.delete('오라'); fx.delete('빛줄기'); fx.delete('맥박'); fx.delete('혜성'); }  // 차례 맥박을 받는 카드는 다른 움직임을 뺀다
+  const comet = (hero && !it.sold) || fx.has('혜성');   // 도는 빛을 쓰는 카드는 다른 움직임(오라·빛줄기·맥박)을 겹치지 않는다
+  const cls = ['card']; if (it.sold) cls.push('sold'); if (fx.has('오라') && !comet) cls.push('fx-aura'); const shine = fx.has('빛줄기') && !comet; if (shine) cls.push('fx-shine'); if (fx.has('맥박') && !comet) cls.push('fx-pulse'); if (fx.has('크게')) cls.push('fx-big');
+  const b = badgeOf(fx), t = it.end ? left(it.end) : null;
+  let a = cardHtml(it, hero, cls, b, t, fx, shine);
+  if (seq !== undefined && !it.sold) a = a.replace('<a class="card', `<a style="animation-delay:${(seq*SEQ_SLOT).toFixed(2)}s" class="card fx-seq`);
+  return comet ? `<div class="cometbox" style="--lap:${state.lap}s">${a}${cometSvg()}</div>` : a;
+}
+function cardHtml(it, hero, cls, b, t, fx, shine){
+  return `<a class="${cls.join(' ')}" href="${it.url}" target="_blank" rel="noopener sponsored" data-no="${it.no||''}" data-id="${it.id}" data-src="${it.src}">
+    <img src="${fx.has('크게') ? it.big : it.img}" alt="" loading="lazy">
+    <div class="body"><div class="no">${noText(it)}${b? `<span class="badge b-${b.replace(' ','')}">${b}</span>`:''}</div>
+      <div class="title">${it.title}</div>
+      <div class="mini">${it.tags.map(x=>`<span>${x}</span>`).join('')}</div>
+      ${t && fx.has('딱지:특가') ? `<div class="count" data-end="${it.end}">특가 마감까지 ${t}</div>`:''}
+      ${hero && !it.sold ? `<span class="cta">이 숙소 보러 가기</span>`:''}</div>
+    <div class="go">›</div>${shine? '<span class="sweep"></span>':''}</a>`;
+}
+function render(){
+  const q = state.q.trim().toLowerCase();
+  let items = DATA.items.filter(it => (!state.tag || it.tags.includes(state.tag)) && (!q || (it.title + ' ' + it.tags.join(' ') + ' ' + (it.no||'')).toLowerCase().includes(q)));
+  const hero = state.n && !state.tag && !q ? DATA.items.find(it => it.no === state.n) : null;
+  let html = '';
+  if (hero){
+    const score = it => it.tags.filter(x => hero.tags.includes(x)).length;
+    const rest = items.filter(it => it.no !== hero.no);
+    // DM으로 들어온 화면의 차례(사용자 결정 2026-11-27):
+    //   방금 보신 숙소 → 비슷한 숙소 최대 3 → 다른 숙소 최대 3(특가 중이면 가산점) → 인기 1(크게) → 나머지(신규 가산점, 점수 차례)
+    const has = (it, f) => state.fx[it.id].has(f);
+    const deal = it => has(it, '딱지:특가') && (!it.end || left(it.end));
+    const rank = (bonus) => (a,b) => (a.sold - b.sold) || ((b.score + bonus(b)) - (a.score + bonus(a))) || ((b.no||0) - (a.no||0));
+    const sim = rest.filter(it => score(it) > 0 && !it.sold).sort(rank(() => 0)).slice(0, 3);   // 태그로 거른 뒤 점수 높은 3곳
+    let pool = rest.filter(it => !sim.includes(it));
+    const other = [...pool].sort(rank(it => deal(it) ? 10 : 0)).slice(0, 3);
+    pool = pool.filter(it => !other.includes(it));
+    const hot = [...pool].sort(rank(it => has(it, '딱지:인기') ? 1000 : 0))[0];   // 인기 딱지가 있으면 그 숙소, 없으면 점수 1등
+    pool = pool.filter(it => it !== hot).sort(rank(it => has(it, '딱지:NEW') ? 5 : 0));
+    html += `<div class="hero">${hero.sold ? '이 숙소는 지금 예약이 마감됐어요. 아래 비슷한 숙소를 보세요' : '방금 보신 숙소예요'} <b>${noText(hero)}</b></div><div class="list">${card(hero, true)}</div>`;
+    if (sim.length){
+      // 비슷한 숙소는 위에서부터 한 장씩 차례로 천천히 맥박이 뛴다. 한 바퀴 돌고 잠깐 쉰다.
+      const total = sim.length * SEQ_SLOT + SEQ_REST, x = SEQ_SLOT / total * 100;
+      html += `<style>@keyframes seqbeat{ 0%,${x.toFixed(2)}%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(184,137,62,0); border-color:var(--line); } ${(x/2).toFixed(2)}%{ transform:scale(1.02); box-shadow:0 10px 26px -8px rgba(184,137,62,.5); border-color:var(--gold2); } } .fx-seq{ animation:seqbeat ${total.toFixed(2)}s ease-in-out infinite both; }</style>`;
+      html += `<div class="sec">비슷한 숙소</div><div class="list">${sim.map((it,i)=>card(it, false, i)).join('')}</div>`;
+    }
+    if (other.length) html += `<div class="sec">다른 숙소</div><div class="list">${other.map(it=>card(it, false, undefined, 'small')).join('')}</div>`;
+    if (hot) html += `<div class="sec">지금 인기</div><div class="list">${card(hot, false, undefined, 'big')}</div>`;
+    if (pool.length){
+      // 길어지면 처음 10곳만 보이고 '더 보기'로 펼친다
+      const show = state.more ? pool : pool.slice(0, FOLD);
+      html += `<div class="sec">더 많은 숙소</div><div class="list">${show.map(it=>card(it, false, undefined, 'small')).join('')}</div>`;
+      if (pool.length > show.length) html += `<button class="more" id="more">숙소 ${pool.length - show.length}곳 더 보기</button>`;
+    }
+  } else {
+    // 릴스에 나온 숙소와 릴스에 없는 숙소를 한 목록에 섞는다(사용자 결정 2026-11-27). 차례는 점수(순위 알고리즘이 매김) → 번호
+    html = `<div class="list">${[...items].sort(byOrder).map(it=>card(it)).join('')}</div>` + (items.length ? '' : '<p class="gosi">찾는 숙소가 없어요.</p>');
+  }
+  $('#items').innerHTML = html;
+  renderTags(hero);
+}
+function renderTags(hero){
+  // 태그 차례: ① 방금 본 숙소의 태그(DM으로 들어왔을 때) ② 앞에 고정한 태그(links.json 페이지.태그순서) ③ 그 태그를 가진 숙소가 많은 순
+  //   '태그순서'는 나중에 태그 순위 알고리즘(계절·인기 추이)이 하루 한 번 채워 넣을 자리다
+  const count = {}; DATA.items.forEach(it => it.tags.forEach(t => count[t] = (count[t]||0) + 1));
+  const first = t => DATA.items.findIndex(it => it.tags.includes(t));
+  const pin = t => { const i = DATA.tagOrder.indexOf(t); return i < 0 ? 999 : i; };
+  const mine = t => hero && hero.tags.includes(t) ? 0 : 1;
+  // 짝꿍 태그: 방금 본 숙소의 태그와 '같이 붙어 다니는' 태그일수록 앞으로(다른 숙소들에서 함께 나온 횟수)
+  const pal = {};
+  if (hero) DATA.items.forEach(it => { if (it === hero) return; const k = it.tags.filter(t => hero.tags.includes(t)).length; if (k) it.tags.forEach(t => { if (!hero.tags.includes(t)) pal[t] = (pal[t]||0) + k; }); });
+  const tags = Object.keys(count).sort((a,b) => mine(a)-mine(b) || (pal[b]||0)-(pal[a]||0) || pin(a)-pin(b) || count[b]-count[a] || first(a)-first(b));
+  $('#tags').innerHTML = `<span class="tag${state.tag ? '' : ' on'}" data-tag="">전체</span>` + tags.map(t => `<span class="tag${state.tag === t ? ' on' : ''}" data-tag="${t}">${t}</span>`).join('');
+}
+$('#items').addEventListener('click', e => { if (e.target.id === 'more'){ state.more = true; render(); } });
+$('#tagmore').addEventListener('click', () => $('#tagwrap').classList.toggle('open'));
+$('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('#tags').addEventListener('click', e => { const t = e.target.closest('.tag'); if (!t) return; state.tag = t.dataset.tag || null; render(); });
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); }
+const pageUrl = () => location.origin + location.pathname;   // 번호 꼬리표(?n=)는 빼고 나눈다
+async function copyUrl(){ try { await navigator.clipboard.writeText(pageUrl()); toast('주소를 복사했어요'); } catch(e){ toast('주소 복사가 막혀 있어요'); } }
+$('#copy').addEventListener('click', copyUrl);
+$('#share').addEventListener('click', async () => { if (navigator.share){ try { await navigator.share({ title: document.title, url: pageUrl() }); } catch(e){} } else copyUrl(); });
+$('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+addEventListener('scroll', () => $('#totop').classList.toggle('on', scrollY > 500), { passive: true });
+setInterval(() => document.querySelectorAll('.count').forEach(c => { const t = left(c.dataset.end); if (t) c.textContent = '특가 마감까지 ' + t; }), 1000);
+render();
+</script>
+</body></html>
